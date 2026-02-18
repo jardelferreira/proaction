@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+@layer base {
+  :root {
+    /* Main backgrounds */
+    --background: 220 20% 97%;
+    --foreground: 220 20% 10%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Primary - Deep slate blue */
+    --primary: 220 25% 20%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary - Light gray */
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 220 20% 20%;
+
+    /* Muted */
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Warm gold for certificates */
+    --accent: 40 80% 55%;
+    --accent-foreground: 40 90% 15%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 40 80% 55%;
+
+    --radius: 0.625rem;
+
+    /* Editor specific */
+    --editor-bg: 220 20% 12%;
+    --editor-sidebar: 220 22% 15%;
+    --editor-toolbar: 220 20% 18%;
+    --editor-border: 220 15% 25%;
+    --editor-text: 220 10% 85%;
+    --editor-text-muted: 220 10% 55%;
+    --editor-highlight: 40 80% 55%;
+    --editor-selection: 210 100% 50%;
+
+    /* Canvas */
+    --canvas-bg: 220 15% 92%;
+    --canvas-shadow: 220 20% 8%;
+
+    /* Certificate colors */
+    --certificate-gold: 40 80% 55%;
+    --certificate-gold-light: 42 85% 70%;
+    --certificate-cream: 40 30% 96%;
+    --certificate-border: 40 60% 45%;
+
+    /* Sidebar */
+    --sidebar-background: 220 22% 15%;
+    --sidebar-foreground: 220 10% 85%;
+    --sidebar-primary: 40 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 22%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 25%;
+    --sidebar-ring: 40 80% 55%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 14%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 40 80% 55%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 20% 20%;
+    --secondary-foreground: 220 10% 90%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 40 80% 55%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 40 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Editor-specific styles */
+  .editor-panel {
+    @apply bg-[hsl(var(--editor-sidebar))] text-[hsl(var(--editor-text))] border-[hsl(var(--editor-border))];
+  }
+
+  .editor-toolbar {
+    @apply bg-[hsl(var(--editor-toolbar))] border-[hsl(var(--editor-border))];
+  }
+
+  .editor-button {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-all duration-200
+           text-[hsl(var(--editor-text))] hover:bg-[hsl(var(--editor-highlight)/0.15)]
+           hover:text-[hsl(var(--editor-highlight))] focus:outline-none
+           focus:ring-2 focus:ring-[hsl(var(--editor-highlight)/0.5)];
+  }
+
+  .editor-button-active {
+    @apply bg-[hsl(var(--editor-highlight)/0.2)] text-[hsl(var(--editor-highlight))];
+  }
+
+  /* Canvas styles */
+  .canvas-container {
+    @apply bg-[hsl(var(--canvas-bg))] overflow-auto;
+    background-image:
+      radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .certificate-canvas {
+    @apply bg-white shadow-2xl transition-shadow duration-300;
+    box-shadow:
+      0 25px 50px -12px hsl(var(--canvas-shadow) / 0.25),
+      0 0 0 1px hsl(var(--border));
+  }
+
+  /* Draggable element styles */
+  .draggable-element {
+    @apply absolute cursor-move transition-shadow duration-150;
+  }
+
+  .draggable-element:hover {
+    @apply ring-2 ring-[hsl(var(--editor-selection)/0.5)] ring-offset-1;
+  }
+
+  .draggable-element.selected {
+    @apply ring-2 ring-[hsl(var(--editor-selection))] ring-offset-2;
+  }
+
+  /* Property panel styles */
+  .property-section {
+    @apply border-b border-[hsl(var(--editor-border))] pb-4 mb-4;
+  }
+
+  .property-label {
+    @apply text-xs font-medium text-[hsl(var(--editor-text-muted))] uppercase tracking-wider mb-2;
+  }
+
+  .property-input {
+    @apply w-full px-3 py-2 rounded-md text-sm
+           bg-[hsl(var(--editor-bg))] border border-[hsl(var(--editor-border))]
+           text-[hsl(var(--editor-text))] placeholder:text-[hsl(var(--editor-text-muted))]
+           focus:outline-none focus:ring-2 focus:ring-[hsl(var(--editor-highlight)/0.5)]
+           focus:border-[hsl(var(--editor-highlight))];
+  }
+
+  /* Field pill styles */
+  .field-pill {
+    @apply inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium
+           bg-[hsl(var(--editor-highlight)/0.15)] text-[hsl(var(--editor-highlight))]
+           border border-[hsl(var(--editor-highlight)/0.3)]
+           cursor-grab hover:bg-[hsl(var(--editor-highlight)/0.25)]
+           transition-all duration-200 active:cursor-grabbing;
+  }
+
+  /* Template card styles */
+  .template-card {
+    @apply rounded-xl border border-[hsl(var(--editor-border))] overflow-hidden
+           bg-[hsl(var(--editor-bg))] hover:border-[hsl(var(--editor-highlight)/0.5)]
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .template-card.active {
+    @apply border-[hsl(var(--editor-highlight))] ring-2 ring-[hsl(var(--editor-highlight)/0.3)];
+  }
+
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-[hsl(var(--editor-border))] rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-[hsl(var(--editor-text-muted))];
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}

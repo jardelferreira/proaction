@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda – Variáveis Dinâmicas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<div class="max-w-5xl mx-auto p-6">
+
+    <h1 class="text-3xl font-bold mb-6 text-gray-900">
+        Documentação – Variáveis Dinâmicas
+    </h1>
+
+    <p class="mb-6 text-gray-700">
+        Este sistema permite inserir informações dinâmicas nos textos do certificado.
+        Utilize os códigos abaixo entre chaves duplas <code class="bg-gray-100 px-2 py-1 rounded">{{ exemplo }}</code>.
+    </p>
+
+    <!-- VARIÁVEIS SIMPLES -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">1. Variáveis Simples</h2>
+
+        <table class="w-full border rounded-lg bg-white">
+            <thead>
+            <tr class="bg-gray-100 text-left">
+                <th class="p-3 border-b">Código</th>
+                <th class="p-3 border-b">Exemplo de Resultado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="p-3 border-b"><code>{{ aluno.nome }}</code></td>
+                <td class="p-3 border-b">João da Silva</td>
+            </tr>
+            <tr>
+                <td class="p-3 border-b"><code>{{ curso.nome }}</code></td>
+                <td class="p-3 border-b">Informática Básica</td>
+            </tr>
+            <tr>
+                <td class="p-3 border-b"><code>{{ carga_horaria }}</code></td>
+                <td class="p-3 border-b">40</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- FALLBACK -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">2. Texto Alternativo (Fallback)</h2>
+
+        <div class="bg-gray-100 p-4 rounded">
+            <code>{{ aluno.nome | Nome não informado }}</code>
+        </div>
+    </section>
+
+    <!-- DATAS PADRÃO -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">3. Datas Dinâmicas Padrão</h2>
+
+        <div class="grid md:grid-cols-2 gap-4">
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Data atual</h3>
+                <code>{{ #hoje }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Data por extenso</h3>
+                <code>{{ #hoje [texto] }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Somar dias</h3>
+                <code>{{ #hoje+10d }}</code>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 🆕 NOVA SEÇÃO: DATAS PERSONALIZADAS -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">4. Datas Informadas pelo Usuário</h2>
+
+        <p class="mb-4">
+            Agora você pode informar uma data específica e aplicar funções sobre ela usando o comando <code>#data</code>.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Usar uma data fixa</h3>
+                <code>{{ #data:02/02/2026 }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Data por extenso</h3>
+                <code>{{ #data:15-03-2024 [texto] }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Somar dias à data informada</h3>
+                <code>{{ #data:01/01/2024+30d }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Somar meses</h3>
+                <code>{{ #data:10/05/2025+2m }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Somar anos</h3>
+                <code>{{ #data:02/02/2026+1y }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Sem informar data (usa hoje)</h3>
+                <code>{{ #data }}</code>
+            </div>
+
+        </div>
+
+        <div class="mt-4 bg-yellow-50 border border-yellow-200 p-4 rounded">
+            <strong>Observação:</strong>
+            Se a data informada for inválida, o sistema automaticamente utilizará a data atual.
+        </div>
+    </section>
+
+    <!-- HORA E DIA -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">5. Hora e Dia da Semana</h2>
+
+        <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Hora atual</h3>
+                <code>{{ #agora }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Dia da semana</h3>
+                <code>{{ #diasemana }}</code>
+            </div>
+        </div>
+    </section>
+
+    <!-- UUID -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">6. Código Único</h2>
+
+        <div class="bg-gray-100 p-4 rounded">
+            <code>{{ #uuid }}</code>
+        </div>
+    </section>
+
+    <!-- NÚMEROS POR EXTENSO -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">7. Números por Extenso</h2>
+
+        <div class="bg-gray-100 p-4 rounded">
+            <code>{{ carga_horaria [extenso] }}</code>
+        </div>
+    </section>
+
+    <!-- MODIFICADORES -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">8. Modificadores de Texto</h2>
+
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Maiúsculas</h3>
+                <code>{{ aluno.nome [maiuscula] }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Minúsculas</h3>
+                <code>{{ curso.nome [minuscula] }}</code>
+            </div>
+
+            <div class="bg-white border rounded p-4">
+                <h3 class="font-medium mb-2">Primeira Maiúscula</h3>
+                <code>{{ curso.nome [primeira_maiuscula] }}</code>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXEMPLOS COMPLETOS -->
+    <section class="mb-10">
+        <h2 class="text-xl font-semibold mb-3">9. Exemplos Completos</h2>
+
+        <pre class="bg-gray-100 p-4 rounded text-sm">
+Certificamos que {{ aluno.nome }}
+
+Concluiu o curso {{ curso.nome }}
+
+Carga horária: {{ carga_horaria [extenso] }} horas
+
+Emitido em {{ #hoje [texto] }}
+
+Válido até {{ #data:01/03/2025+2y }}
+        </pre>
+    </section>
+
+    <footer class="text-center text-sm text-gray-500 mt-10">
+        Sistema de variáveis dinâmicas – versão atual
+    </footer>
+
+</div>
+
+</body>
+</html>
